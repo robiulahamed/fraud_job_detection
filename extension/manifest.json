@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "JobShield AI — Job Scam Scanner",
+  "version": "1.0.0",
+  "description": "Analyze job postings directly from any webpage using JobShield AI's calibrated ML classifier and contextual risk rules.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scan job posting with JobShield AI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://*.onrender.com/*",
+    "https://*.hf.space/*"
+  ]
+}

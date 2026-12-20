@@ -29,6 +29,7 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
+    CORS_ORIGIN_REGEX: str = r"^chrome-extension://.*$"
 
     MAX_FULL_TEXT_CHARS: int = 30000
     MAX_FIELD_CHARS: int = 15000

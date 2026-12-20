@@ -368,3 +368,22 @@ def test_spa_serving_and_api_404_isolation(tmp_path: Path, monkeypatch: pytest.M
 
     app.dependency_overrides.clear()
     spa_engine.dispose()
+
+
+def test_chrome_extension_cors_headers_allowed(client: TestClient) -> None:
+    """Verify FastAPI allows CORS preflight and requests from chrome-extension:// origins."""
+    origin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop"
+    pre = client.options(
+        "/api/predict",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,x-jobshield-session",
+        },
+    )
+    assert pre.status_code == 200
+    assert pre.headers.get("access-control-allow-origin") == origin
+
+    health = client.get("/api/health", headers={"Origin": origin})
+    assert health.status_code == 200
+    assert health.headers.get("access-control-allow-origin") == origin
