@@ -14,3 +14,5 @@ data/
 *.pkl
 dataset/fake_job_postings.csv
 backend/jobshield.db
+dataset/fake_job_postings.csv
+backend/jobshield.db
